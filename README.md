@@ -1,40 +1,73 @@
-# Ballpen Factory — Smart Manufacturing System (v4.0)
+# Ballpen Factory
 
-Educational ballpoint-pen factory simulation built with Python/Flask and a browser HMI.
+This is my Advanced Programming project. I wanted to make a small factory simulation, but not only an animation where products move from left to right. I wanted to include some of the things that are also used around a real production line, for example quality checks, product records and maintenance.
 
-## Features
-- Production flow for barrel, cap, ink refill and tip; component QC, assembly, final inspection and packaging.
-- Good/defective product register, defect categories, serial numbers and component genealogy.
-- Simulated machine failures, CMMS work orders and repair workflow.
-- MES-style production records, E10 states and educational OEE estimates.
-- Optional InfluxDB/Grafana telemetry stack.
-- Guest, Operator and Admin roles; self-registration creates Guest accounts by default.
+The project simulates a line that makes ballpoint pens from four parts: barrel, cap, ink refill and tip. I used Python and Flask for the backend. The factory can be viewed and controlled through a browser interface.
 
-## Run locally (Windows PowerShell)
+## What happens in the factory?
+
+Each production cycle makes the four components separately. A component can pass its quality check or be rejected. Accepted parts wait in buffers. When all four parts are available, the assembly station puts them together and the pen goes through final inspection.
+
+A good pen is sent to packaging. If the inspection result is defective, the pen is recorded as rejected instead. I used random defect rates here, because this is a simulation and I wanted the production result not to be exactly the same every time.
+
+There are also a few other parts in the application:
+
+- **Production control:** start, stop and reset the line, set a target and follow the current production numbers.
+- **Quality and product history:** see good and defective products, defect reasons, serial numbers and the components used for each pen.
+- **Machine faults:** trigger a simulated machine problem. The line stops and a reactive maintenance order is created.
+- **Maintenance:** create a scheduled maintenance order and close an order after the repair is finished.
+- **MES and E10:** keep production events and machine-state history.
+- **Analytics:** show availability, performance, quality and an estimated OEE value.
+- **User accounts:** Guest, Operator and Admin have different permissions. New registrations start with Guest access.
+
+## A few implementation details
+
+I used separate station classes for component manufacturing, quality control, assembly, final inspection and packaging. They share a common `Station` base class. The four component buffers use `deque`, so parts can wait until the assembly station has one of each component.
+
+The `ProductionLine` class keeps the machines, stations, buffers and product counters together. It also handles the machine states. When a fault happens, the affected machine changes to Unscheduled Downtime, the line stops and a maintenance order is opened. After the order is completed, the machine returns to Standby.
+
+SQLite is used for local records such as users, products, events, orders and maintenance history. InfluxDB and Grafana are included as an optional telemetry setup.
+
+## Run locally on Windows
+
+Open PowerShell in the project folder:
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m backend.app
 ```
-Open `http://127.0.0.1:5000`.
 
-## Demo accounts
-- Admin: `admin` / `Factory2026!`
-- Operator: `operator` / `Operator2026!`
-
-These are development defaults only. Set a unique `FACTORY_SECRET_KEY` and new passwords in a local `.env` before deployment. Never commit `.env`, `factory.db`, passwords or tokens.
+Then open `http://127.0.0.1:5000` in your browser.
 
 ## Tests
+
+Run the tests from the project folder:
+
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-## Optional InfluxDB and Grafana
-Start Docker Desktop, then run `docker compose up -d`. Configure `INFLUX_ENABLED=true` in the environment before launching Flask if telemetry writes are desired. See the course project docs and `DEPLOYMENT_CHECKLIST.md` for setup notes.
+I previously ran the test suite locally and got 11 passing tests. I still need to run it once more on the exact final folder and keep the output as evidence for submission.
 
-## Project limitations
-This is an educational software simulation, not a physical PLC/SCADA installation. Product quality decisions are simulated. The OpenCV feature-analysis demo is not a trained or validated AI model. OEE figures are estimates and require a production calendar, ideal cycle time and formal downtime accounting for industrial use.
+## Optional Grafana setup
 
-## Portfolio
-The static project portfolio is in `portfolio/index.html`. It can be published with GitHub Pages. GitHub Pages hosts only this static page; the Flask application needs a separate Python-capable host.
+The repository includes Docker Compose, InfluxDB and Grafana configuration. If Docker Desktop is installed, the services can be started with:
+
+```powershell
+docker compose up -d
+```
+
+Telemetry writing also needs `INFLUX_ENABLED=true` in the environment before Flask starts. The dashboard should be checked while the services are running. Having the configuration files in the repository does not automatically mean that the dashboard is receiving data.
+
+## Limitations
+
+This is a software simulation. It does not control a real PLC, motor, sensor or production machine. Defect results are generated by the simulation's random rates. The OpenCV part is a basic image-feature demonstration, not a trained AI model. The OEE value is useful for showing the calculation idea, but it is not a validated industrial KPI.
+
+## Links
+
+- GitHub repository: https://github.com/tugrooll/BpenFactory
+- Project portfolio: https://tugrooll.github.io/BpenFactory/
+
+The portfolio is a static GitHub Pages site. The Flask application itself still needs to be started locally; it is not running on GitHub Pages.
