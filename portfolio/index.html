@@ -1,25 +1,34 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ballpen Factory | Project Portfolio</title>
 <style>
 :root{color-scheme:dark;--bg:#081321;--panel:#122238;--line:#29415d;--text:#eaf2fb;--muted:#a9bbcf;--blue:#69aaff;--green:#42d392}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07111e,#10243b);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
-.wrap{max-width:1050px;margin:auto;padding:48px 22px}header{padding:42px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#132b46,#0c1a2c)}.tag{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}h2{margin:0 0 12px}p{color:var(--muted)}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{padding:11px 17px;border-radius:9px;text-decoration:none;background:#1b4776;color:white;font-weight:700}.btn.alt{background:#173c31;color:#8ef0c2}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin:18px 0 34px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px}.card h3{margin:0 0 8px}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 10px;color:var(--green);font-size:12px}.small{font-size:13px}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;margin-top:35px}code{color:#b8d7ff}
-</style>
-</head>
-<body><main class="wrap">
-<header><span class="tag">MECHATRONICS · ADVANCED PROGRAMMING</span><h1>Ballpen Factory</h1><p>A web-based educational smart-manufacturing simulation for a ballpoint-pen production line. It combines a Python backend, browser HMI, quality inspection, maintenance workflows, traceability and factory analytics.</p><span class="pill">Project status: educational simulation</span><div class="buttons"><a class="btn" href="REPOSITORY_URL_PLACEHOLDER">Source code on GitHub</a><a class="btn alt" href="APP_URL_PLACEHOLDER">Open live application</a></div></header>
-<section><h2>Project overview</h2><p>The simulated line manufactures the barrel, cap, ink refill and tip as separate components. Components pass quality checks, wait in buffers, are assembled into a pen, inspected and routed to packaging or rejection. The backend is the source of truth; the frontend displays state and sends operator commands.</p></section>
+.wrap{max-width:1050px;margin:auto;padding:48px 22px}header{padding:42px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#132b46,#0c1a2c)}
+.tag{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}
+h2{margin:0 0 12px}p{color:var(--muted)}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:11px 17px;border-radius:9px;text-decoration:none;background:#1b4776;color:white;font-weight:700}.btn.alt{background:#173c31;color:#8ef0c2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin:18px 0 34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px}.card h3{margin:0 0 8px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 10px;color:var(--green);font-size:12px}
+.small{font-size:13px}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;margin-top:35px}
+</style></head><body><main class="wrap">
+<header><span class="tag">MECHATRONICS · ADVANCED PROGRAMMING</span><h1>Ballpen Factory</h1>
+<p>A browser-based educational smart-manufacturing simulation for a ballpoint-pen production line. The project combines a Python/Flask backend, browser HMI, simulated production stations, quality inspection, maintenance workflows, traceability and factory analytics.</p>
+<span class="pill">Educational software simulation · Version 4.0</span>
+<div class="buttons"><a class="btn" href="https://github.com/tugrooll/BpenFactory">Source code on GitHub</a>
+<a class="btn alt" href="https://github.com/tugrooll/BpenFactory/blob/main/README.md">Setup &amp; documentation</a></div></header>
+<section><h2>Project overview</h2><p>The simulated line manufactures the barrel, cap, ink refill and tip as separate components. Components pass quality checks and buffers before assembly, final inspection and packaging or rejection. The Flask backend maintains simulation state and exposes API endpoints; the browser HMI presents state and operator controls.</p></section>
 <section class="grid">
-<article class="card"><h3>Production & HMI</h3><p class="small">Live station states, conveyor visualization, production targets, start/stop controls, alarms and counters.</p></article>
-<article class="card"><h3>Quality & Traceability</h3><p class="small">Good/defective product register, defect categories, serial numbers and component genealogy.</p></article>
-<article class="card"><h3>Maintenance (CMMS)</h3><p class="small">Simulated machine failures, reactive work orders, repair workflow and reliability indicators.</p></article>
-<article class="card"><h3>MES & Analytics</h3><p class="small">Production orders, event history, E10 states, OEE estimates, SQLite and optional InfluxDB/Grafana.</p></article>
-<article class="card"><h3>Roles & Access</h3><p class="small">Guest read-only access, Operator controls and Admin user management with backend role checks.</p></article>
-<article class="card"><h3>Technology</h3><p class="small">Python, Flask, HTML, CSS, JavaScript, SQLite, OpenCV, InfluxDB, Grafana and Docker Compose.</p></article>
+<article class="card"><h3>Production &amp; HMI</h3><p class="small">Simulated production flow, station states, production targets, start/stop controls, alarms and counters.</p></article>
+<article class="card"><h3>Quality &amp; Traceability</h3><p class="small">Good/defective product register, defect categories, serial numbers, component genealogy and inspection history.</p></article>
+<article class="card"><h3>Maintenance (CMMS)</h3><p class="small">Simulated machine failures, maintenance work orders, repair workflow and MTTR/MTBF estimates.</p></article>
+<article class="card"><h3>MES &amp; Analytics</h3><p class="small">Production records, event history, E10 states, educational OEE estimates and SQLite persistence.</p></article>
+<article class="card"><h3>Roles &amp; Access</h3><p class="small">Guest read-only access, Operator controls and Admin user management with backend role checks.</p></article>
+<article class="card"><h3>Technology</h3><p class="small">Python, Flask, HTML, CSS, JavaScript, SQLite, OpenCV, optional InfluxDB, Grafana and Docker Compose.</p></article>
 </section>
-<section><h2>Engineering notes</h2><p>This is a software simulation, not a physical PLC-controlled factory. Production quality outcomes are simulated. The OpenCV inspection page is a feature-based demonstration, not a trained or validated AI model. OEE values are educational estimates.</p><p class="small">Author: ADD YOUR NAME · Course: Advanced Programming · Date: ADD DATE</p></section>
-<footer>Portfolio page for the Ballpen Factory project. Replace the repository and application placeholders before publishing.</footer>
+<section><h2>How to run the application</h2><p>The Flask application is provided as a locally runnable project. GitHub Pages hosts this portfolio only; it does not execute the Python backend. Follow the setup instructions in the repository README to run the application at <code>http://127.0.0.1:5000</code> on the local computer.</p></section>
+<section><h2>Engineering notes &amp; limitations</h2><p>This is an educational software simulation, not a physical PLC-controlled factory. Product quality outcomes are simulated. The OpenCV feature-analysis function is a heuristic demonstration, not a trained or validated AI model. OEE and reliability indicators are educational estimates.</p>
+<p class="small">Author: Tugrul Berke Yildirim · Module: Advanced Programming · Submission date: 18 December 2026</p></section>
+<footer>Project portfolio · <a href="https://github.com/tugrooll/BpenFactory" style="color:#69aaff">GitHub repository</a></footer>
 </main></body></html>
