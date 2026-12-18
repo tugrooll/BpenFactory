@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ballpen Factory | Smart Manufacturing System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">✎</div><div><div class="eyebrow">SMART MANUFACTURING SYSTEM</div><h1>Ballpen Factory</h1></div></div>
+  <div class="top-status"><span id="connection" class="badge">CONNECTING</span><span id="line-state" class="state-pill">STANDBY</span><span id="clock"></span><span id="user-chip" class="user-chip">Guest</span><button id="login-open" class="btn">Admin / Operator Login</button><button id="logout" class="btn subtle" hidden>Sign out</button></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="production">▦ Production</button>
+  <button class="tab" data-tab="quality">◉ Quality Inspection</button>
+  <button class="tab" data-tab="maintenance">⚒ Maintenance</button>
+  <button class="tab" data-tab="mes">▤ MES / Traceability</button>
+  <button class="tab" data-tab="analytics">▥ Analytics / E10</button>
+  <button class="tab" data-tab="vision">◎ Vision Lab</button>
+  <button class="tab admin-only" data-tab="admin" hidden>⚙ Admin Users</button>
+</nav>
+<main>
+  <section id="production" class="page active">
+    <div class="toolbar card">
+      <div class="target-control"><label for="target">Production order target (pens)</label><input id="target" type="number" min="1" max="10000" value="50"></div>
+      <button id="start" class="btn green">▶ START LINE</button><button id="stop" class="btn red">Ⅱ STOP</button><button id="reset" class="btn">↻ RESET ORDER</button>
+      <label class="switchline"><input id="auto-failure" type="checkbox" checked> Random machine faults</label>
+    </div>
+    <div class="metrics">
+      <article class="card metric"><span>TOTAL INSPECTED</span><strong id="inspected">0</strong><small>Completed assembly units</small></article>
+      <article class="card metric good-metric"><span>GOOD PENS</span><strong id="produced">0</strong><small>Passed inspection & packaged</small></article>
+      <article class="card metric bad-metric"><span>DEFECTIVE PENS</span><strong id="defective-pens">0</strong><small>Rejected at final inspection</small></article>
+      <article class="card metric"><span>OEE</span><strong id="oee">0%</strong><small>Availability × Performance × Quality</small></article>
+    </div>
+    <article class="card factory-card">
+      <div class="sectionhead"><div><div class="eyebrow">LIVE DIGITAL TWIN</div><h2>Ballpoint pen production line</h2><p class="muted">Each pen is built from four separate components, assembled, inspected and routed to packaging or reject.</p></div><div class="live-label"><i></i> LIVE SIMULATION</div></div>
+      <div class="factory-scroll">
+        <svg id="factory-svg" viewBox="0 0 1400 440" role="img" aria-label="Animated production line with component manufacturing, assembly, AI inspection and packaging">
+          <defs>
+            <linearGradient id="machineGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#263d58"/><stop offset="1" stop-color="#142338"/></linearGradient>
+            <linearGradient id="beltGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#344b62"/><stop offset="1" stop-color="#172638"/></linearGradient>
+            <pattern id="rollers" width="28" height="18" patternUnits="userSpaceOnUse"><circle cx="14" cy="9" r="5" fill="#526a80"/><path d="M14 4v10" stroke="#1c2a3b" stroke-width="2"/></pattern>
+          </defs>
+          <rect x="16" y="300" width="1368" height="45" rx="8" fill="url(#beltGrad)" stroke="#50667d"/>
+          <rect x="22" y="307" width="1356" height="30" rx="4" fill="url(#rollers)" opacity=".8"/>
+          <path d="M24 354H1375" stroke="#72879b" stroke-width="4" stroke-linecap="round"/>
+          <g id="machines-svg"></g><g id="items-svg"></g>
+          <g transform="translate(30 385)"><text class="svg-small" x="0" y="0">COMPONENT FLOW</text><g transform="translate(0 13)"><rect x="0" y="0" width="100" height="12" rx="5" fill="#2872d4"/><text class="svg-part-label" x="50" y="31" text-anchor="middle">Barrel</text><text class="svg-plus" x="118" y="13">+</text><rect x="145" y="3" width="70" height="6" rx="3" fill="#a9c1d9"/><text class="svg-part-label" x="180" y="31" text-anchor="middle">Ink refill</text><text class="svg-plus" x="235" y="13">+</text><path d="M260 0h44l-9 12h-26z" fill="#c3d1df"/><text class="svg-part-label" x="282" y="31" text-anchor="middle">Tip</text><text class="svg-plus" x="326" y="13">+</text><rect x="352" y="0" width="72" height="12" rx="5" fill="#1757b7"/><text class="svg-part-label" x="388" y="31" text-anchor="middle">Cap</text><path d="M455 6h48m-10 -7 10 7 -10 7" stroke="#42d392" stroke-width="3" fill="none"/><g transform="translate(525 0)"><rect x="0" y="2" width="150" height="10" rx="5" fill="#1f65ca"/><rect x="8" y="0" width="28" height="14" rx="5" fill="#164c9b"/><path d="M150 2l18 5 -18 5z" fill="#c7d7e8"/><rect x="116" y="-5" width="37" height="6" rx="3" fill="#1f65ca"/></g><text class="svg-part-label" x="610" y="31" text-anchor="middle">Assembled ballpoint pen</text></g>
+        </svg>
+      </div>
+      <div class="legend"><span><i class="legend-dot component"></i> Separate component</span><span><i class="legend-dot good"></i> Passed pen → packaging</span><span><i class="legend-dot bad"></i> Defective pen → reject bin</span><span><i class="legend-dot camera"></i> Vision inspection</span></div>
+      <div class="assembly-explainer"><div class="eyebrow">ONE PEN · STEP-BY-STEP ASSEMBLY</div><div class="assembly-steps"><div><b>01</b><span>Barrel</span><small>Plastic body formed</small></div><i>＋</i><div><b>02</b><span>Ink refill</span><small>Ink cartridge inserted</small></div><i>＋</i><div><b>03</b><span>Tip</span><small>Metal ball tip fitted</small></div><i>＋</i><div><b>04</b><span>Cap</span><small>Protective cap attached</small></div><i>→</i><div class="assembled-step"><b>05</b><span>Complete pen</span><small>Final inspection</small></div><i>→</i><div class="good-step"><b>✓</b><span>GOOD</span><small>Packaging</small></div><div class="bad-step"><b>✕</b><span>DEFECTIVE</span><small>Reject bin</small></div></div></div>
+      <div class="progresslabel"><span>Production order progress</span><b id="progress-text">0 / 50</b></div><div class="progress"><div id="progressbar"></div></div>
+    </article>
+    <div class="grid2">
+      <article class="card"><div class="sectionhead"><div><div class="eyebrow">ASSET HEALTH</div><h2>Machine status</h2></div><span class="muted">E10 state</span></div><div id="machine-list" class="machine-list"></div></article>
+      <article class="card"><div class="sectionhead"><div><div class="eyebrow">FACTORY EVENTS</div><h2>Alarms & component buffers</h2></div></div><div id="alarms" class="alarmbox">No active alarms</div><div id="buffers" class="buffergrid"></div></article>
+    </div>
+  </section>
+
+  <section id="quality" class="page">
+    <div class="sectionintro"><div class="eyebrow">QUALITY ASSURANCE · FINAL INSPECTION</div><h2>Good & defective pen register</h2><p>Every assembled pen receives an inspection result. Good pens are sent to packaging; defective pens are diverted to the reject bin. Select a product to inspect its serial number, component genealogy and defect reason.</p></div>
+    <div class="metrics three"><article class="card metric"><span>INSPECTED</span><strong id="q-total">0</strong></article><article class="card metric good-metric"><span>GOOD</span><strong id="q-good">0</strong></article><article class="card metric bad-metric"><span>DEFECTIVE</span><strong id="q-defective">0</strong></article></div>
+    <article class="card"><div class="sectionhead"><div><div class="eyebrow">VISUAL PRODUCT SAMPLES</div><h2>Inspection photo evidence</h2></div><div class="filterbar"><button class="filter active" data-quality="ALL">All</button><button class="filter" data-quality="OK">Good</button><button class="filter" data-quality="DEFECTIVE">Defective</button></div></div><div id="quality-gallery" class="quality-gallery"></div></article>
+    <article class="card"><div class="sectionhead"><h2>Inspection results</h2><span class="muted">Latest 200 products</span></div><div class="tablewrap"><table><thead><tr><th>Serial</th><th>Result</th><th>Defect type</th><th>AI confidence*</th><th>Created</th><th>Details</th></tr></thead><tbody id="quality-table"></tbody></table></div><div id="quality-detail" class="detail-panel">Select a product to see its inspection report.</div></article>
+    <p class="note">* Confidence and PASS/FAIL labels are generated by the educational simulation rules. They are not predictions from a trained machine-learning model. The two product photos are generated illustrative reference images, not camera captures of each serial-numbered unit.</p>
+  </section>
+
+  <section id="maintenance" class="page">
+    <div class="sectionintro"><div class="eyebrow">CMMS · ASSET RELIABILITY</div><h2>Maintenance control room</h2><p>Faults stop the line, create a reactive work order automatically and keep the affected machine in downtime until an operator completes the repair. Start the line again after repair.</p></div>
+    <div class="grid2">
+      <article class="card"><h3>Simulate machine failure</h3><p class="muted">Trigger a demonstrable breakdown. The line stops and a high-priority work order is created automatically.</p><div class="formrow"><select id="fault-machine"></select><input id="fault-reason" placeholder="Failure reason" value="Motor overheating"><button id="trigger-fault" class="btn red">Trigger fault</button></div><hr>
+        <h3>Create planned maintenance</h3><form id="maintenance-form"><select id="maintenance-machine"></select><select id="maintenance-kind"><option value="PREVENTIVE">Preventive</option><option value="PREDICTIVE">Predictive</option><option value="REACTIVE">Reactive</option></select><input id="maintenance-description" placeholder="Maintenance task / description" required><button class="btn green">Create work order</button></form>
+      </article>
+      <article class="card"><h3>Reliability KPIs</h3><div class="kpis"><div><span>MTBF</span><b id="mtbf">—</b><small>Mean time between failures</small></div><div><span>MTTR</span><b id="mttr">—</b><small>Mean time to repair</small></div><div><span>OPEN ORDERS</span><b id="open-orders">0</b><small>Awaiting maintenance</small></div></div><div class="callout">Repair workflow: Trigger fault → Open work order → Complete maintenance → Press START LINE.</div></article>
+    </div>
+    <article class="card"><div class="sectionhead"><h3>Live machine health</h3><span class="muted">Temperature · E10 state · fault reason</span></div><div id="maintenance-machines" class="machine-health-grid"></div></article>
+    <article class="card"><div class="sectionhead"><h3>Work order register</h3><span class="muted">CMMS maintenance history</span></div><div class="tablewrap"><table><thead><tr><th>WO</th><th>Machine</th><th>Type</th><th>Description</th><th>Priority</th><th>Status</th><th>Downtime</th><th>Action</th></tr></thead><tbody id="maintenance-table"></tbody></table></div></article>
+  </section>
+
+  <section id="mes" class="page">
+    <div class="sectionintro"><div class="eyebrow">MANUFACTURING EXECUTION SYSTEM</div><h2>Orders & product genealogy</h2><p>Trace every good or defective pen back to its barrel, cap, ink refill and tip serial numbers.</p></div>
+    <div class="grid2"><article class="card"><h3>Production orders</h3><div class="tablewrap"><table><thead><tr><th>Order</th><th>Target</th><th>Inspected</th><th>Status</th><th>Created</th></tr></thead><tbody id="orders-table"></tbody></table></div></article><article class="card"><h3>All inspected products</h3><div class="tablewrap"><table><thead><tr><th>Serial</th><th>Batch</th><th>Quality</th><th>Defect</th><th>Trace</th></tr></thead><tbody id="products-table"></tbody></table></div><div id="trace-result" class="detail-panel">Choose a serial number to inspect its genealogy.</div></article></div>
+    <article class="card"><h3>Production event history</h3><div id="events" class="eventlist"></div></article>
+  </section>
+
+  <section id="analytics" class="page">
+    <div class="sectionintro"><div class="eyebrow">HISTORIAN · E10 · OEE</div><h2>Factory analytics</h2><p>Live machine state transitions, temperature telemetry and quality performance. Grafana is available as an optional Docker service.</p></div>
+    <div class="metrics three"><article class="card metric"><span>AVAILABILITY</span><strong id="availability">0%</strong></article><article class="card metric"><span>PERFORMANCE</span><strong id="performance">0%</strong></article><article class="card metric"><span>QUALITY</span><strong id="quality-rate">100%</strong></article></div>
+    <article class="card"><h3>E10 state transition history</h3><div id="e10-timeline" class="timeline"></div></article>
+    <div class="grid2"><article class="card"><h3>Machine temperature</h3><canvas id="temperature-chart" width="600" height="240"></canvas></article><article class="card"><h3>Inspected pens</h3><canvas id="production-chart" width="600" height="240"></canvas></article></div>
+    <article class="card"><h3>Recent telemetry</h3><div class="tablewrap"><table><thead><tr><th>Time</th><th>Machine</th><th>State</th><th>Temperature</th><th>Inspected pens</th></tr></thead><tbody id="telemetry-table"></tbody></table></div></article>
+  </section>
+
+  <section id="vision" class="page">
+    <div class="sectionintro"><div class="eyebrow">COMPUTER VISION DEMONSTRATOR</div><h2>Manual image inspection</h2><p>Upload an image to run a basic OpenCV feature check. This returns PASS/REVIEW only; it is not a trained AI model. The automated line inspection is simulated from the factory's production-quality rules.</p></div>
+    <article class="card"><div class="sectionhead"><div><h3>Inspect a product already made by this factory</h3><p class="muted">Choose a serial-numbered good or defective pen. No local file upload is needed.</p></div></div><div class="formrow vision-select-row"><select id="vision-product"><option value="">Loading factory products…</option></select><button id="vision-inspect-selected" class="btn green">Run inspection</button></div><div id="vision-selected-preview" class="vision-selected-preview">Select a product to preview its inspection image.</div><div id="vision-result" class="visionresult">Choose a product from the production register.</div></article>
+    <article class="card"><h3>Reference images used by the demo</h3><div class="reference-grid"><figure><img src="/assets/good_pen.png" alt="Generated reference image of a defect-free blue ballpoint pen"><figcaption><b>GOOD SAMPLE</b><span>Reference photo · no visible defect</span></figcaption></figure><figure><img src="/assets/defective_pen.png" alt="Generated reference image of a blue ballpoint pen with surface scratches"><figcaption><b class="bad-text">DEFECTIVE SAMPLE</b><span>Reference photo · surface scratch</span></figcaption></figure></div></article>
+    <article class="card"><h3>Manual inspection history</h3><div id="inspection-history" class="eventlist"></div></article>
+  </section>
+
+  <section id="admin" class="page admin-only" hidden>
+    <div class="sectionintro"><div class="eyebrow">SYSTEM ADMINISTRATION</div><h2>User & role management</h2><p>Newly registered accounts receive Guest access. Administrators can promote users to Operator or Admin, disable accounts and reset passwords.</p></div>
+    <article class="card"><div class="sectionhead"><h3>Registered users</h3><button id="refresh-users" class="btn">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Username</th><th>Role</th><th>Active</th><th>Created</th><th>Actions</th></tr></thead><tbody id="admin-users-table"></tbody></table></div></article>
+  </section>
+  <p class="disclaimer">Educational digital-twin simulation only. It does not control physical machinery, safety PLCs or real actuators. Generated reference photos and simulated AI decisions are illustrative; do not use them for real industrial quality or safety decisions.</p>
+</main>
+<div id="image-modal" class="image-modal" aria-hidden="true"><div class="image-modal-panel"><button id="image-modal-close" class="modal-close" aria-label="Close">×</button><img id="image-modal-img" alt="Enlarged product inspection image"><div id="image-modal-caption"></div></div></div>
+<div id="login-overlay" class="login-overlay"><div class="login-panel"><div class="brand-mark">✎</div><div class="eyebrow">SECURE FACTORY ACCESS</div><h2 id="auth-title">Sign in</h2><p id="auth-description">Sign in to control production, maintenance and inspection workflows. Guests can explore read-only dashboards.</p><form id="login-form" class="auth-form"><label>Username<input id="login-user" autocomplete="username" required></label><label>Password<input id="login-pass" type="password" autocomplete="current-password" required></label><button class="btn green" id="auth-submit">Sign in</button></form><div class="auth-actions"><button id="show-register" class="btn">Create account</button><button id="guest-enter" class="btn">Continue as Guest</button></div><div id="login-error" class="login-error"></div><small>Default demo administrator: <b>admin</b> / <b>Factory2026!</b><br>Default demo operator: <b>operator</b> / <b>Operator2026!</b><br>New accounts are created with Guest permissions.</small></div></div>
+<footer><span>BALLPEN FACTORY · SMART MANUFACTURING</span><span>Advanced Programming · Mechatronics</span></footer>
+<script src="/script.js"></script>
+</body></html>

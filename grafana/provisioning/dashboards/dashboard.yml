@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Ballpen Factory
+    orgId: 1
+    folder: Ballpen Factory
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

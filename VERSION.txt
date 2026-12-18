@@ -1,0 +1,5 @@
+Ballpen Factory v4.0
+Account system: Guest / Operator / Admin
+Self-registration: new users default to Guest
+Password storage: Werkzeug PBKDF2 hash
+Admin user management: role change, enable/disable, password reset
